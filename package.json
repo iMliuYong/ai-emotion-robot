@@ -1,0 +1,27 @@
+{
+  "name": "ai-emotion-robot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source starter for an AI emotional companion robot.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @emotion-robot/web",
+    "dev:web": "npm run dev --workspace @emotion-robot/web",
+    "dev:api": "npm run dev --workspace @emotion-robot/api",
+    "build": "npm run build --workspace @emotion-robot/core && npm run build --workspace @emotion-robot/api && npm run build --workspace @emotion-robot/web",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.2"
+  }
+}
